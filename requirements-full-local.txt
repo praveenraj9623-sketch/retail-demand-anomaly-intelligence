@@ -1,0 +1,13 @@
+streamlit
+pandas
+numpy
+scikit-learn
+xgboost
+duckdb
+plotly
+mlxtend
+shap
+openpyxl
+matplotlib
+tensorflow
+prophet

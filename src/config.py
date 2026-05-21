@@ -1,0 +1,32 @@
+REQUIRED_COLUMNS = [
+    "InvoiceNo",
+    "StockCode",
+    "Description",
+    "Quantity",
+    "InvoiceDate",
+    "UnitPrice",
+    "CustomerID",
+    "Country",
+]
+
+COLUMN_ALIASES = {
+    "invoice": "InvoiceNo",
+    "invoiceno": "InvoiceNo",
+    "invoice_no": "InvoiceNo",
+    "stockcode": "StockCode",
+    "stock_code": "StockCode",
+    "description": "Description",
+    "product": "Description",
+    "productname": "Description",
+    "quantity": "Quantity",
+    "qty": "Quantity",
+    "invoicedate": "InvoiceDate",
+    "invoice_date": "InvoiceDate",
+    "date": "InvoiceDate",
+    "unitprice": "UnitPrice",
+    "unit_price": "UnitPrice",
+    "price": "UnitPrice",
+    "customerid": "CustomerID",
+    "customer_id": "CustomerID",
+    "country": "Country",
+}

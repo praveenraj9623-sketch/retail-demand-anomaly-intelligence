@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+data/*.xlsx
+data/*.xls
+data/*.csv
+outputs/*.csv
+outputs/*.xlsx
+models/*.pkl
+models/*.joblib
