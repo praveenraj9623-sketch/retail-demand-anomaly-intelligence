@@ -1,329 +1,157 @@
-# Retail Demand Forecasting & Anomaly Intelligence System
+﻿# Retail Demand Forecasting & Anomaly Intelligence System
 
-Live App: https://retail-demand-anomaly-intelligence-tnhaqdfh4k8vqz6e6ybcqu.streamlit.app/
+**Live Application:** [Open Streamlit App](https://retail-demand-anomaly-intelligence-tnhaqdfh4k8vqz6e6ybcqu.streamlit.app/)
 
-A production-style retail analytics and AI system built using Machine Learning, Deep Learning, SQL analytics, anomaly detection, clustering, association rule mining, explainable AI, and interactive Streamlit dashboards.
+**GitHub Repository:** [praveenraj9623-sketch/retail-demand-anomaly-intelligence](https://github.com/praveenraj9623-sketch/retail-demand-anomaly-intelligence)
 
-This project helps analyze retail sales data, forecast future demand, detect abnormal business patterns, segment customers, and generate business insights.
+> A retail analytics platform for demand forecasting, anomaly detection, SQL analytics, customer segmentation, market basket analysis, model explainability, and business recommendations.
 
----
+**[Open Live App ->](https://retail-demand-anomaly-intelligence-tnhaqdfh4k8vqz6e6ybcqu.streamlit.app/)**
 
-# Business Problem
-
-Retail businesses generate large volumes of transaction data daily. Manual analysis becomes difficult when trying to:
-
-- Forecast future product demand
-- Detect abnormal sales behavior
-- Identify high-value customers
-- Discover buying patterns
-- Generate explainable AI insights
-- Support business decisions using data
-
-This project provides an end-to-end AI-driven retail intelligence system for solving these challenges.
+[![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](https://python.org)
+[![DuckDB](https://img.shields.io/badge/Analytics-DuckDB-FFC832?logo=duckdb&logoColor=black)](https://duckdb.org)
+[![Streamlit](https://img.shields.io/badge/Dashboard-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io)
+[![scikit-learn](https://img.shields.io/badge/ML-scikit--learn-F7931E?logo=scikitlearn&logoColor=white)](https://scikit-learn.org)
+[![XGBoost](https://img.shields.io/badge/ML-XGBoost-FF6600)](https://xgboost.readthedocs.io)
+[![SHAP](https://img.shields.io/badge/Explainability-SHAP-0F172A)](https://shap.readthedocs.io)
+[![Portfolio](https://img.shields.io/badge/Portfolio-Praveen_Raj-0F172A)](https://praveenraj9623-sketch.github.io/)
+[![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?logo=github)](https://github.com/praveenraj9623-sketch/retail-demand-anomaly-intelligence)
 
 ---
 
-# Features
+## What is This Project?
 
-- Retail KPI dashboard
-- SQL-based business analytics using DuckDB
-- Demand forecasting using XGBoost
-- High-demand classification using SVM
-- Deep Learning forecasting using LSTM (TensorFlow/Keras)
-- Anomaly detection using Isolation Forest
-- Customer segmentation using K-Means clustering
-- Market Basket Analysis using Association Rules
-- SHAP explainability
-- Streamlit interactive dashboard
-- Business recommendation engine
+This project analyzes retail transaction data to detect demand patterns, forecast sales, identify anomalies, segment customers, discover product associations, and generate business recommendations through a Streamlit dashboard.
+
+**Core outcome:** retail transactions -> cleaning -> SQL analytics -> forecasting -> anomaly detection -> segmentation -> recommendations -> dashboard.
 
 ---
 
-# Machine Learning & AI Techniques Used
+## System Architecture
 
-| Technique | Purpose |
+```mermaid
+flowchart TD
+    A["Retail Transactions<br/>Online Retail dataset or upload"] --> B["Data Loader"]
+    B --> C["Preprocessing<br/>cleaning and feature creation"]
+    C --> D["DuckDB SQL Analytics"]
+    C --> E["Demand Forecasting"]
+    C --> F["Anomaly Detection"]
+    C --> G["Customer Segmentation"]
+    C --> H["Market Basket Analysis"]
+    E --> I["Explainability + Recommendations"]
+    F --> I
+    G --> I
+    H --> I
+    I --> J["Streamlit Dashboard"]
+```
+
+---
+
+## Tech Stack
+
+| Category | Tools & Libraries |
 |---|---|
-| XGBoost | Retail demand forecasting |
-| SVM | High-demand classification |
-| LSTM | Deep learning time-series forecasting |
-| Isolation Forest | Anomaly detection |
-| K-Means Clustering | Customer segmentation |
-| Association Rule Mining | Product recommendation patterns |
-| SHAP | Explainable AI |
-| DuckDB SQL | Business analytics queries |
+| Data Processing | Pandas, NumPy, OpenPyXL |
+| SQL Analytics | DuckDB |
+| Forecasting / ML | scikit-learn, XGBoost |
+| Association Rules | mlxtend |
+| Explainability | SHAP |
+| Visualization | Streamlit, Plotly, Matplotlib |
+| Optional Deep Learning | LSTM module via local full requirements |
 
 ---
 
-# Dataset
+## Main Modules
 
-Dataset Used:
+| Module | Purpose |
+|---|---|
+| `src/data_loader.py` | Load sample or uploaded retail data |
+| `src/preprocessing.py` | Clean and prepare transactional fields |
+| `src/sql_analytics.py` | DuckDB-powered SQL insights |
+| `src/forecasting.py` | Demand forecasting logic |
+| `src/anomaly.py` | Anomaly detection |
+| `src/clustering.py` | Customer segmentation |
+| `src/association_rules.py` | Market basket analysis |
+| `src/explainability.py` | SHAP and model interpretation |
+| `src/recommendations.py` | Business recommendations |
+| `app.py` | Streamlit app |
 
-UCI Online Retail Dataset
+---
+
+## Quick Start
+
+```bash
+git clone https://github.com/praveenraj9623-sketch/retail-demand-anomaly-intelligence.git
+cd retail-demand-anomaly-intelligence
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+The local dashboard opens at:
+
+```text
+http://localhost:8501
+```
+
+---
+
+## Dataset
+
+The project is designed around online retail transaction data and supports sample or uploaded files. A common public source is the UCI Online Retail dataset:
 
 https://archive.ics.uci.edu/dataset/352/online+retail
 
-Direct Download:
-
-https://archive.ics.uci.edu/static/public/352/online+retail.zip
-
-Expected dataset file:
-
-```text
-Online Retail.xlsx
-```
-
 ---
 
-# Project Structure
+## Project Structure
 
 ```text
 retail-demand-anomaly-intelligence/
-│
-├── app.py
-├── requirements.txt
-├── requirements-full-local.txt
-├── runtime.txt
-├── README.md
-│
-├── src/
-├── data/
-├── screenshots/
-├── outputs/
-└── models/
+|-- app.py
+|-- requirements.txt
+|-- requirements-full-local.txt
+|-- runtime.txt
+|-- data/
+|-- screenshots/
+`-- src/
+    |-- anomaly.py
+    |-- association_rules.py
+    |-- clustering.py
+    |-- data_loader.py
+    |-- explainability.py
+    |-- forecasting.py
+    |-- preprocessing.py
+    |-- recommendations.py
+    `-- sql_analytics.py
 ```
 
 ---
 
-# Installation
+## Limitations
 
-## 1. Clone Repository
-
-```bash
-git clone https://github.com/YOUR_USERNAME/retail-demand-anomaly-intelligence.git
-cd retail-demand-anomaly-intelligence
-```
-
-## 2. Create Virtual Environment
-
-```bash
-python -m venv .venv
-```
-
-## 3. Activate Virtual Environment
-
-### Windows
-
-```bash
-.venv\Scripts\activate
-```
-
-### Linux / Mac
-
-```bash
-source .venv/bin/activate
-```
-
-## 4. Install Requirements
-
-```bash
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-```
+- Forecast quality depends on historical coverage and seasonality.
+- Uploaded datasets must contain compatible retail transaction columns.
+- Optional LSTM workflow may require heavier local dependencies.
 
 ---
 
-# Run Streamlit App
+## Future Improvements
 
-```bash
-python -m streamlit run app.py
-```
-
----
-
-# TensorFlow / LSTM Setup (Optional)
-
-The deployed Streamlit Cloud version uses lightweight dependencies.
-
-To run the LSTM Deep Learning module locally:
-
-```bash
-python -m pip install -r requirements-full-local.txt
-```
+- Add scheduled data refresh.
+- Add store and SKU-level forecasting.
+- Add inventory optimization recommendations.
+- Add model monitoring for anomaly thresholds.
 
 ---
 
-# How to Use
+## Author
 
-## Option 1 — Use Sample Data
+Built by **Praveen Raj A**
 
-Inside the app, click:
-
-```text
-Use Sample Retail Data
-```
-
-## Option 2 — Upload Real Dataset
-
-Upload:
-
-```text
-Online Retail.xlsx
-```
-
-Then click:
-
-```text
-Analyze Retail Data
-```
-
----
-
-# Modules Included
-
-## Retail Overview
-
-- Revenue trends
-- Orders
-- Customers
-- Products
-- Country revenue
-- Top-selling products
-
-## SQL Analytics
-
-Business analytics using DuckDB SQL:
-
-- Monthly revenue
-- Customer value
-- Product performance
-- Country sales
-
-## Demand Forecasting
-
-- XGBoost forecasting
-- SVM classification
-- Future sales prediction
-- Evaluation metrics
-
-## Anomaly Detection
-
-- Isolation Forest
-- Detect abnormal sales behavior
-
-## Customer Segmentation
-
-- RFM analysis
-- K-Means clustering
-- Customer groups
-
-## Market Basket Analysis
-
-- Association Rule Mining
-- Frequently bought-together products
-
-## Explainability
-
-- SHAP explainable AI
-- Feature importance analysis
-
-## Business Recommendations
-
-- AI-generated business insights
-- Risk and opportunity identification
-
----
-
-# Model Evaluation Metrics
-
-| Metric | Included |
-|---|---|
-| Accuracy | Yes |
-| Precision | Yes |
-| Recall | Yes |
-| F1-score | Yes |
-| ROC-AUC | Yes |
-| MAE | Yes |
-| RMSE | Yes |
-| R² | Yes |
-
----
-
-# JD Skills Covered
-
-This project covers the following Data Science / AI skills:
-
-- Python
-- SQL
-- Machine Learning
-- Deep Learning
-- Forecasting
-- Regression
-- Classification
-- XGBoost
-- SVM
-- TensorFlow
-- Keras
-- Clustering
-- Anomaly Detection
-- Association Rule Mining
-- Explainable AI
-- Retail Analytics
-- Streamlit Deployment
-
----
-
-# Deployment
-
-Streamlit Cloud Deployment:
-
-https://retail-demand-anomaly-intelligence-tnhaqdfh4k8vqz6e6ybcqu.streamlit.app/
-
----
-
-# Screenshots
-
-Add screenshots inside:
-
-```text
-screenshots/
-```
-
-Recommended screenshots:
-
-```text
-retail_overview.png
-sql_analytics.png
-demand_forecasting.png
-anomaly_detection.png
-customer_segmentation.png
-market_basket.png
-explainability.png
-business_recommendations.png
-```
-
----
-
-# Limitations
-
-- Forecasting is based on historical transaction data only
-- External factors such as holidays, discounts, and campaigns are not included
-- LSTM module is intended mainly for local execution
-- The project is designed for portfolio and learning purposes, not direct enterprise deployment without monitoring pipelines
-
----
-
-# Resume Description
-
-Built an end-to-end Retail Demand Forecasting & Anomaly Intelligence System using Machine Learning, Deep Learning, SQL analytics, anomaly detection, clustering, SHAP explainability, and Streamlit dashboards. Implemented XGBoost forecasting, SVM classification, LSTM time-series forecasting, Isolation Forest anomaly detection, K-Means customer segmentation, and Association Rule Mining for retail business intelligence.
-
----
-
-# Author
-
-## Praveen Raj A
-
-LinkedIn:
-https://www.linkedin.com/in/praveen-raj-a-b05abb2a3/
-
-GitHub:
-https://github.com/praveenraj9623-sketch
+- Portfolio: https://praveenraj9623-sketch.github.io/
+- LinkedIn: https://www.linkedin.com/in/praveen-raj-a-b05abb2a3/
+- GitHub: https://github.com/praveenraj9623-sketch
+- Repository: https://github.com/praveenraj9623-sketch/retail-demand-anomaly-intelligence
+- Live App: https://retail-demand-anomaly-intelligence-tnhaqdfh4k8vqz6e6ybcqu.streamlit.app/
